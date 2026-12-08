@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="华新智控 VRVIOT 楼宇自控产品网站：网关型 DDC 控制器、I 系列 IO 模块、协议转换器、免调试专用 DDC，覆盖冷热源群控、空调新风、送排风、给排水、智能照明与能耗管理。" />
+  <title>华新智控 VRVIOT · 楼宇自控产品与解决方案</title>
+  <link rel="icon" href="assets/favicon.png" />
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4v4M12 11.4H5v5.2M12 11.4h7v5.2"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v5m6-5v5M9 17v5m6-5v5M2 9h5m-5 6h5m10-6h5m-5 6h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v6M15 3v6M6 9h12v3a6 6 0 0 1-6 6 6 6 0 0 1-6-6V9ZM12 18v3"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M12 9.5c0-4 2-7 5-7 2 0 3 2 2 4-1 2-4 3-7 3ZM14.5 12c4 0 7 2 7 5 0 2-2 3-4 2-2-1-3-4-3-7ZM12 14.5c0 4-2 7-5 7-2 0-3-2-2-4 1-2 4-3 7-3ZM9.5 12c-4 0-7-2-7-5 0-2 2-3 4-2 2 1 3 4 3 7Z"/></symbol>
+    <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v2h6v-2a6 6 0 0 0-3-11Z"/></symbol>
+    <symbol id="i-meter" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M5 13H3m18 0h-2"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 3V10l6 3V7l6 3v11H3Z"/><path d="M7 21v-2m5 2v-2m5 2v-2"/></symbol>
+  </svg>
+
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="华新智控首页">
+        <img src="assets/logo-full.png" alt="华新智控 VRVIOT" />
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#products">产品中心</a>
+        <a href="#capability">核心能力</a>
+        <a href="#architecture">系统架构</a>
+        <a href="#software">软件平台</a>
+        <a href="#scenarios">应用场景</a>
+        <a href="#support">服务支持</a>
+        <a class="nav-cta" href="#support">获取选型</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> 楼宇自控 · 边缘控制 · 物联网</div>
+        <p class="hero-pre">免编程，易调试</p>
+        <h1>让楼控系统<br /><span>更简单地接入与运行</span></h1>
+        <p class="hero-lead">网关型 DDC、I 系列 IO 模块、协议转换与 Web 组态一体化。覆盖冷热源群控、空调新风、送排风、给排水、智能照明与能耗管理。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">探索产品中心 <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline" href="#docs">下载选型资料 <svg><use href="#i-download"/></svg></a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>5</strong><span>款网关型 DDC</span></div>
+          <div><strong>9</strong><span>款 I 系列 IO 模块</span></div>
+          <div><strong>500<small>+</small></strong><span>种通讯协议</span></div>
+          <div><strong>768</strong><span>最大动态点位</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hex-ring"></div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span>FLAGSHIP · 网关型 DDC</span><b data-slide-model>WEB-IP-8846</b></div>
+          <div class="hero-slider" data-hero-slider>
+            <div class="hero-track">
+              <figure class="hero-slide is-active" data-model="WEB-IP-8846" data-foot="最大亮点：完全免编程，配置即用" data-badge="免编程" data-tags="off">
+                <img src="assets/hero-web-ip-8846.jpg" alt="WEB-IP-8846 空调新风联网 PID 控制器，免编程" />
+                <span class="hero-slide-flag">免编程 · 免调试</span>
+              </figure>
+              <figure class="hero-slide" data-model="BACnet 扫码配置" data-foot="手机扫码即可调试 · 水阀 / 变频 PID 调节" data-badge="扫码即用" data-tags="off">
+                <img src="assets/hero-bacnet-scan.jpg" alt="BA 楼宇自控 BACnet 控制器，手机扫码即用" loading="lazy" />
+              </figure>
+              <figure class="hero-slide" data-model="DDC2003-8600" data-foot="2 网口 · 3 串口 · 768 点" data-badge="500+ 协议" data-tags="on">
+                <img src="assets/ddc/DDC2003-8600.jpg" alt="DDC2003-8600 网关型 DDC 控制器" loading="lazy" />
+              </figure>
+            </div>
+            <div class="hero-slider-nav">
+              <button type="button" class="hs-arrow hs-prev" aria-label="上一张"><svg><use href="#i-arrow"/></svg></button>
+              <div class="hero-dots" role="tablist" aria-label="产品图切换">
+                <button type="button" class="is-active" role="tab" aria-label="第 1 张：WEB-IP-8846"></button>
+                <button type="button" role="tab" aria-label="第 2 张：BACnet 扫码配置"></button>
+                <button type="button" role="tab" aria-label="第 3 张：DDC2003-8600"></button>
+              </div>
+              <button type="button" class="hs-arrow hs-next" aria-label="下一张"><svg><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="hero-card-foot"><span data-slide-foot>最大亮点：完全免编程，配置即用</span><em data-slide-badge>免编程</em></div>
+        </div>
+        <div class="hero-tag tag-1">BACnet IP</div>
+        <div class="hero-tag tag-2">Modbus RTU / TCP</div>
+        <div class="hero-tag tag-3">MQTT</div>
+        <div class="hero-tag tag-4">OPC UA</div>
+        <div class="hero-badge"><img src="assets/logo-mark.png" alt="" /><span>华新智控<br /><b>VRVIOT</b></span></div>
+      </div>
+    </div>
+    <div class="compat-strip">
+      <div class="container compat-inner">
+        <span class="compat-label">无缝接入主流楼控生态</span>
+        <div class="compat-list"><b>江森 Metasys</b><b>霍尼韦尔 Niagara</b><b>西门子 Desigo CC</b><b>施耐德 EBO</b><b>WinCC</b><b>组态王</b><b>力控</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="capability">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">CORE CAPABILITY</span>
+        <h2>从现场采集到平台集成，<em>一台网关全打通</em></h2>
+        <p>标准协议、边缘逻辑、Web 组态与丰富接口，减少中间环节，让项目交付更快。</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card reveal">
+          <div class="cap-icon blue"><svg><use href="#i-network"/></svg></div>
+          <h3>一网多协议</h3>
+          <p>采集 Modbus RTU/TCP、BACnet IP 与仿真设备，同时转发为 BACnet、Modbus、MQTT、OPC UA 服务器。</p>
+          <span class="cap-tag">采集 + 转发一体</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon orange"><svg><use href="#i-chip"/></svg></div>
+          <h3>边缘逻辑控制</h3>
+          <p>图形化编程、JS 与 PLC 混合编程，支持 PID、时间表、触发器、内部变量与用户权限。</p>
+          <span class="cap-tag">现场逻辑就地完成</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon blue"><svg><use href="#i-monitor"/></svg></div>
+          <h3>内置 Web 组态</h3>
+          <p>HTML5 组态页面，无需额外组态软件，电脑、手机、平板打开浏览器即可监控实时数据。</p>
+          <span class="cap-tag">免装软件 · 随时查看</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon orange"><svg><use href="#i-layers"/></svg></div>
+          <h3>丰富 I/O 扩展</h3>
+          <p>9 款 I 系列 IO 模块，覆盖 DI/DO/AI/AO 与热电阻输入，标准 Modbus RTU，导轨式安装。</p>
+          <span class="cap-tag">可扩展 · 可独立使用</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon blue"><svg><use href="#i-plug"/></svg></div>
+          <h3>全场景接口</h3>
+          <p>RS485/RS232、USB、MBus、HART 转换与光电隔离中继，解决现场总线距离、干扰与协议差异。</p>
+          <span class="cap-tag">从总线到仪表</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon orange"><svg><use href="#i-bell"/></svg></div>
+          <h3>报警与云端</h3>
+          <p>个人微信、企业微信、钉钉、邮件、短信报警，支持工程上传云端与多端远程监控。</p>
+          <span class="cap-tag">异常即时触达</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">PRODUCT PORTFOLIO</span>
+        <h2>四条产品线，<em>覆盖楼控现场每一层</em></h2>
+        <p>从网关型 DDC、末端专用控制、IO 扩展模块到协议转换，按项目规模灵活组合。</p>
+      </div>
+
+      <div class="product-nav reveal">
+        <a href="#ddc">01 网关型 DDC <span>5</span></a>
+        <a href="#special">02 专用型 DDC <span>4</span></a>
+        <a href="#iom">03 I 系列 IO 模块 <span>9</span></a>
+        <a href="#convert">04 协议转换与接口 <span>6</span></a>
+      </div>
+
+      <!-- 网关型 DDC -->
+      <div class="product-block" id="ddc">
+        <div class="block-head reveal">
+          <div><span class="block-no">01</span><h3>网关型 DDC 控制器</h3></div>
+          <p>集采集、逻辑控制、协议转发与 Web 组态于一体，适合楼宇自控与工业物联网的多协议接入。</p>
+        </div>
+
+        <article class="flagship reveal">
+          <div class="flagship-copy">
+            <span class="flagship-label">旗舰型号 · 500+ 协议</span>
+            <h4>DDC2003-8600</h4>
+            <p>双网口、三串口、768 点动态容量，支持 500 多种通讯协议。512M 内存 + 8G Flash，适合大型楼控项目与多系统集成。</p>
+            <div class="spec-pills"><span>768 点</span><span>96 台设备</span><span>2×网口</span><span>3×RS485</span><span>8DI / 6DO</span><span>AC/DC 12–24V</span></div>
+            <a class="text-link" href="#support">获取选型建议 <svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="flagship-img"><img src="assets/ddc/DDC2003-8600.jpg" alt="DDC2003-8600 网关型 DDC" loading="lazy" /></div>
+          <div class="flagship-side">
+            <div><b>Linux</b><span>系统平台</span></div>
+            <div><b>800MHz</b><span>处理器</span></div>
+            <div><b>512M / 8G</b><span>内存 / Flash</span></div>
+            <div><b>185×119×42</b><span>mm</span></div>
+          </div>
+        </article>
+
+        <div class="ddc-grid">
+          <article class="ddc-card reveal">
+            <div class="ddc-img"><img src="assets/ddc/DDC1001-2222.jpg" alt="DDC1001-2222" loading="lazy" /></div>
+            <div class="ddc-body">
+              <span class="ddc-type">紧凑型 · 256 点</span>
+              <h4>DDC1001-2222</h4>
+              <p class="ddc-desc">1 网 1 串，2DI / 2DO / 2AI / 2AO。适合小型机房、末端设备与单点控制场景。</p>
+              <dl>
+                <div><dt>设备容量</dt><dd>32 台</dd></div>
+                <div><dt>采集协议</dt><dd>Modbus / BACnet IP</dd></div>
+                <div><dt>转发协议</dt><dd>BACnet / Modbus / MQTT / OPC UA</dd></div>
+                <div><dt>尺寸</dt><dd>110×95×42 mm</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="ddc-card reveal">
+            <div class="ddc-img"><img src="assets/ddc/DDC1001-8400.jpg" alt="DDC1001-8400" loading="lazy" /></div>
+            <div class="ddc-body">
+              <span class="ddc-type">开关量型 · 256 点</span>
+              <h4>DDC1001-8400</h4>
+              <p class="ddc-desc">1 网 1 串，8DI / 4DO。适合风机、水泵、照明回路等开关量密集的现场。</p>
+              <dl>
+                <div><dt>设备容量</dt><dd>32 台</dd></div>
+                <div><dt>采集协议</dt><dd>Modbus / BACnet IP</dd></div>
+                <div><dt>转发协议</dt><dd>BACnet / Modbus</dd></div>
+                <div><dt>尺寸</dt><dd>110×95×42 mm</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="ddc-card reveal">
+            <div class="ddc-img"><img src="assets/ddc/DDC1002-8200.jpg" alt="DDC1002-8200" loading="lazy" /></div>
+            <div class="ddc-body">
+              <span class="ddc-type">标准型 · 512 点</span>
+              <h4>DDC1002-8200</h4>
+              <p class="ddc-desc">1 网 2 串，8DI / 2DO。中型项目的主控或区域控制器，支持更多设备接入。</p>
+              <dl>
+                <div><dt>设备容量</dt><dd>64 台</dd></div>
+                <div><dt>采集协议</dt><dd>Modbus / BACnet IP</dd></div>
+                <div><dt>转发协议</dt><dd>BACnet / Modbus / MQTT / OPC UA</dd></div>
+                <div><dt>尺寸</dt><dd>110×95×42 mm</dd></div>
+              </dl>
+            </div>
+          </article>
+          <article class="ddc-card reveal">
+            <div class="ddc-img"><img src="assets/ddc/DDC1002-12800.jpg" alt="DDC1002-12800" loading="lazy" /></div>
+            <div class="ddc-body">
+              <span class="ddc-type">高密度 · 512 点</span>
+              <h4>DDC1002-12800</h4>
+              <p class="ddc-desc">1 网 2 串，12DI / 8DO。适合设备数量多、控制回路集中的楼层或机房。</p>
+              <dl>
+                <div><dt>设备容量</dt><dd>64 台</dd></div>
+                <div><dt>采集协议</dt><dd>Modbus / BACnet IP</dd></div>
+                <div><dt>转发协议</dt><dd>BACnet / Modbus / MQTT / OPC UA</dd></div>
+                <div><dt>尺寸</dt><dd>185×119×42 mm</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 专用 DDC -->
+      <div class="product-block" id="special">
+        <div class="block-head reveal">
+          <div><span class="block-no">02</span><h3>专用型 DDC 与末端控制</h3></div>
+          <p>面向空调新风、变风量、风机照明与动力回路的即插即用型控制器，<em class="inline-strong">免编程配置即用</em>。</p>
+        </div>
+        <div class="special-grid">
+          <article class="special-card reveal">
+            <div class="special-img"><img src="assets/special-web-ip-8846.jpg" alt="WEB-IP-8846 空调新风 PID 控制器" loading="lazy" /></div>
+            <span>空调 / 新风</span><h4>WEB-IP-8846</h4>
+            <p><b class="special-flag">最大亮点：完全免编程</b>AHU / PAU / XF 联网 PID 控制器，板载 BACnet IP、WiFi、4G、RS485 四种通讯端口，配置即用。</p>
+            <ul><li>免编程 · 免调试，扫码即用</li><li>3×AI(NTC) + 5×AI(0–10V) + 8×DI</li><li>4×AO(0–10V) + 6×DO</li></ul>
+          </article>
+          <article class="special-card reveal">
+            <div class="special-img"><img src="assets/special-qavc12.png" alt="QAVC12 变风量控制器" loading="lazy" /></div>
+            <span>变风量 VAV</span><h4>QAVC12</h4>
+            <p>网络型变风量控制器，内置压差采集与 PID，支持末端风阀与风机联动。</p>
+            <ul><li>1×NTC + 1×AI + 4×DI + 1×AO + 1×DO</li><li>±500Pa 压差输入</li><li>BACnet IP / MQTT / Modbus / HTTP</li></ul>
+          </article>
+          <article class="special-card reveal">
+            <div class="special-img"><img src="assets/special-web-ip-2411.png" alt="WEB-IP-2411 风机照明控制器" loading="lazy" /></div>
+            <span>风机 / 照明</span><h4>WEB-IP-2411</h4>
+            <p>小点数网络控制器，覆盖送排风机、照明回路与温湿度采集。</p>
+            <ul><li>1×NTC + 1×AI + 4×DI + 1×AO + 1×DO</li><li>网口 + WiFi + RS485 + 4G 可选</li><li>BACnet / MQTT / Modbus / OPC</li></ul>
+          </article>
+          <article class="special-card reveal">
+            <div class="special-img"><img src="assets/special-ip-08-50a.png" alt="IP-08-50A 八路继电器模块" loading="lazy" /></div>
+            <span>动力 / 照明回路</span><h4>IP-08-50A</h4>
+            <p>8 路单刀继电器，最大瞬时 50A、额定 30A / 5000W，适合照明与动力输出。</p>
+            <ul><li>2×DI + 8×DO</li><li>Modbus TCP / Modbus RTU</li><li>12VDC · 188×86×47mm</li></ul>
+          </article>
+        </div>
+      </div>
+      <!-- IO 模块 -->
+      <div class="product-block" id="iom">
+        <div class="block-head reveal">
+          <div><span class="block-no">03</span><h3>I 系列 IO 模块</h3></div>
+          <p>ARM 32 位处理器，标准 Modbus RTU。既可作 DDC / PLC 的扩展 IO，也可独立使用。</p>
+        </div>
+        <div class="iom-layout">
+          <div class="iom-gallery reveal">
+            <figure><img src="assets/iom/IOM0084.jpg" alt="IOM0084 8AI 4AO 模块" loading="lazy" /><figcaption>IOM0084 · 8AI / 4AO</figcaption></figure>
+            <figure><img src="assets/iom/IOM12682.jpg" alt="IOM12682 混合 IO 模块" loading="lazy" /><figcaption>IOM12682 · 12DI / 6DO / 8AI / 2AO</figcaption></figure>
+            <figure><img src="assets/iom/IOM0080T.jpg" alt="IOM0080T 热电阻模块" loading="lazy" /><figcaption>IOM0080T · 8 路热电阻</figcaption></figure>
+            <figure><img src="assets/iom/IOM8600.jpg" alt="IOM8600 数字量模块" loading="lazy" /><figcaption>IOM8600 · 8DI / 6DO</figcaption></figure>
+          </div>
+          <div class="iom-table-wrap reveal">
+            <div class="table-title"><span>9 款型号 · 按需组合</span><em>AC/DC 12–24V · 导轨式</em></div>
+            <div class="table-scroll">
+              <table class="spec-table">
+                <thead><tr><th>型号</th><th>DI</th><th>DO</th><th>AI</th><th>AO</th><th>特点</th></tr></thead>
+                <tbody>
+                  <tr><td><b>IOM0042</b></td><td>0</td><td>0</td><td>4</td><td>2</td><td>0–10V / 0–20mA，AD 16bit</td></tr>
+                  <tr><td><b>IOM0080</b></td><td>0</td><td>0</td><td>8</td><td>0</td><td>8 路模拟量输入</td></tr>
+                  <tr><td><b>IOM0080T</b></td><td>0</td><td>0</td><td>8</td><td>0</td><td>Pt1000 / Ni1000 / NTC / Pt100 / Cu100 / Cu50</td></tr>
+                  <tr><td><b>IOM0084</b></td><td>0</td><td>0</td><td>8</td><td>4</td><td>8AI + 4AO 混合</td></tr>
+                  <tr><td><b>IOM01200</b></td><td>0</td><td>12</td><td>0</td><td>0</td><td>12 路继电器输出</td></tr>
+                  <tr><td><b>IOM12682</b></td><td>12</td><td>6</td><td>8</td><td>2</td><td>高密度混合 IO</td></tr>
+                  <tr><td><b>IOM16000</b></td><td>16</td><td>0</td><td>0</td><td>0</td><td>16 路干触点输入</td></tr>
+                  <tr><td><b>IOM16800</b></td><td>16</td><td>8</td><td>0</td><td>0</td><td>16DI + 8DO</td></tr>
+                  <tr><td><b>IOM8600</b></td><td>8</td><td>6</td><td>0</td><td>0</td><td>8DI + 6DO 通用型</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-notes"><span>DO 干触点输出，最大 220V/5A 阻性负载</span><span>AI 支持 0–10V / 0–20mA</span><span>默认 9600/8/1/None，地址 1</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 协议转换 -->
+      <div class="product-block" id="convert">
+        <div class="block-head reveal">
+          <div><span class="block-no">04</span><h3>协议转换与接口</h3></div>
+          <p>解决现场总线、仪表协议与通信距离问题，让不同年代的设备进入同一套系统。</p>
+        </div>
+        <div class="convert-panel">
+          <div class="convert-intro reveal">
+            <span>INTERFACE &amp; PROTOCOL</span>
+            <h4>从 RS485 到 HART / MBus，<br />把现场设备可靠接进来</h4>
+            <p>全系工业级设计，导轨安装，具备隔离、防浪涌与过载保护，适用于改造项目与仪表集成。</p>
+            <div class="convert-chips"><i>光电隔离</i><i>防雷击 / 防浪涌</i><i>波特率自适应</i><i>DIN 导轨</i></div>
+          </div>
+          <div class="convert-grid">
+            <article class="convert-card reveal"><img src="assets/conv/hart1001.jpg" alt="HART1001 HART 转 RS485" loading="lazy" /><div><h5>HART1001</h5><p>HART ↔ RS485 隔离转换，最多 15 台 HART 设备，内置 250Ω 电阻。</p></div></article>
+            <article class="convert-card reveal"><img src="assets/conv/xr1005-mbus.jpg" alt="XR1005-MBUS MBus 集中器" loading="lazy" /><div><h5>XR1005-MBUS</h5><p>MBus ↔ RS485，5 组总线，200 个标准负载，自动适应 600–9600bps。</p></div></article>
+            <article class="convert-card reveal"><img src="assets/conv/mbus1005-usb.jpg" alt="MBus1005-USB" loading="lazy" /><div><h5>MBus1005-USB</h5><p>MBus ↔ USB，兼容 CJ188 / EN1434，USB 供电，适合仪表调试。</p></div></article>
+            <article class="convert-card reveal"><img src="assets/conv/rs0011.jpg" alt="RS0011 RS232 转 RS485" loading="lazy" /><div><h5>RS0011</h5><p>RS232 ↔ RS485，0–115200bps 自适应，RS232 取电或外接 12–24V。</p></div></article>
+            <article class="convert-card reveal"><img src="assets/conv/rp0012.jpg" alt="RP0012 RS485 光电隔离中继器" loading="lazy" /><div><h5>RP0012</h5><p>1 路 RS485 转 2 路，光电隔离，单级延长 1200m，最多级联 128 台。</p></div></article>
+            <article class="convert-card reveal"><img src="assets/conv/xr1004-usb.jpg" alt="XR1004-USB 四路 RS485 转 USB" loading="lazy" /><div><h5>XR1004-USB</h5><p>4 路 RS485 ↔ USB，双通道隔离 1500V AC，每路 600W TVS 防护。</p></div></article>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SYSTEM ARCHITECTURE</span>
+        <h2>三层架构，<em>从设备层到管理平台</em></h2>
+        <p>纯 IP 组网，标准协议贯穿。新建项目可按层部署，存量改造可单点接入。</p>
+      </div>
+      <div class="arch-layout">
+        <div class="arch-tabs reveal" role="tablist" aria-label="架构图切换">
+          <button class="arch-tab active" data-img="assets/topology-top.png" data-alt="BA 楼控系统网络拓扑结构" role="tab">BA 楼控网络拓扑</button>
+          <button class="arch-tab" data-img="assets/ip-network-top.png" data-alt="IP 纯网络架构简化楼控组网" role="tab">纯 IP 简化组网</button>
+        </div>
+        <div class="arch-frame reveal"><img id="archImg" src="assets/topology-top.png" alt="BA 楼控系统网络拓扑结构" loading="lazy" /></div>
+        <div class="arch-layers">
+          <div class="arch-layer reveal"><span>03</span><div><h4>管理平台层</h4><p>BA 楼控软件、能耗平台、Web 组态与手机 APP，统一监控与报表。</p></div></div>
+          <div class="arch-layer reveal"><span>02</span><div><h4>网络与控制层</h4><p>楼栋交换机 + 网关型 DDC，分布式接入，现场逻辑与协议转换就地完成。</p></div></div>
+          <div class="arch-layer reveal"><span>01</span><div><h4>设备与仪表层</h4><p>空调机组、水泵、风机、电表、水表、温湿度与压差传感器。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="software">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SOFTWARE &amp; COMMISSIONING</span>
+        <h2>配置、仿真、上传，<em>三步完成上线</em></h2>
+        <p>X2View 图形化配置，PC 端仿真验证后一键上传硬件网关，现场调试不再靠猜。</p>
+      </div>
+      <div class="step-row">
+        <div class="step reveal"><b>01</b><h4>配置点表</h4><p>导入 Modbus / BACnet 点表，图形化映射寄存器与对象。</p></div>
+        <div class="step reveal"><b>02</b><h4>PC 仿真</h4><p>本机运行验证逻辑与通讯，确认无误后再上现场。</p></div>
+        <div class="step reveal"><b>03</b><h4>上传网关</h4><p>一键下发至硬件网关，浏览器即可查看实时数据。</p></div>
+      </div>
+      <div class="software-grid">
+        <figure class="soft-main reveal"><img src="assets/dashboard.jpg" alt="楼宇自控平台总览界面" loading="lazy" /><figcaption><b>全局监控</b><span>建筑三维视图、设备状态与关键指标一屏掌握</span></figcaption></figure>
+        <figure class="soft-side reveal"><img src="assets/gateway-config.jpg" alt="协议转发与 MQTT 配置界面" loading="lazy" /><figcaption><b>协议转发</b><span>BACnet → MQTT 映射与 JSON 载荷可视化配置</span></figcaption></figure>
+      </div>
+      <div class="soft-features">
+        <div class="reveal"><svg><use href="#i-monitor"/></svg><div><h4>内置 Web 服务器</h4><p>支持 Chrome、Edge、Safari、Firefox 等主流浏览器。</p></div></div>
+        <div class="reveal"><svg><use href="#i-clock"/></svg><div><h4>时间表与触发器</h4><p>定时启停、设定数值、任意两协议间触发转换。</p></div></div>
+        <div class="reveal"><svg><use href="#i-bell"/></svg><div><h4>多渠道报警</h4><p>微信、企业微信、钉钉、邮件、短信平台。</p></div></div>
+        <div class="reveal"><svg><use href="#i-network"/></svg><div><h4>云端组态</h4><p>工程上传云端，手机 / iPad / PC 远程监控。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scenarios">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">APPLICATIONS</span>
+        <h2>六大场景，<em>一套产品体系</em></h2>
+        <p>从冷热源到末端，从新建到改造，按设备类型与控制深度组合选型。</p>
+      </div>
+      <div class="scene-grid">
+        <article class="scene-card reveal"><div class="scene-icon"><svg><use href="#i-snow"/></svg></div><div><h3>冷热源群控</h3><p>冷水机组、冷冻/冷却水泵、冷却塔联动；按负荷与效率优化台数，采集温度、流量、压力与电流。</p></div><span class="scene-no">01</span></article>
+        <article class="scene-card reveal"><div class="scene-icon"><svg><use href="#i-fan"/></svg></div><div><h3>空调与新风</h3><p>AHU / PAU / XF 送风温度 PID、冷热水阀调节、风机状态与故障报警、过滤网压差与时间表启停。</p></div><span class="scene-no">02</span></article>
+        <article class="scene-card reveal"><div class="scene-icon"><svg><use href="#i-network"/></svg></div><div><h3>送排风与给排水</h3><p>送排风机、污水泵、生活水泵的状态监测与启停控制，液位、故障与手自动状态上传。</p></div><span class="scene-no">03</span></article>
+        <article class="scene-card reveal"><div class="scene-icon"><svg><use href="#i-light"/></svg></div><div><h3>智能照明</h3><p>公共区域时间控制、面板控制、集中平台控制；结合照度与人体感应降低无效照明。</p></div><span class="scene-no">04</span></article>
+        <article class="scene-card reveal"><div class="scene-icon"><svg><use href="#i-meter"/></svg></div><div><h3>能耗与计量</h3><p>电表、水表、热量表接入；DLT645 / CJ188 / MBus / Modbus，电流、电压、功率与负荷曲线。</p></div><span class="scene-no">05</span></article>
+        <article class="scene-card reveal"><div class="scene-icon"><svg><use href="#i-factory"/></svg></div><div><h3>存量改造与集成</h3><p>非标设备、旧控制器、第三方子系统通过协议转换接入，不停机改造，保护既有投资。</p></div><span class="scene-no">06</span></article>
+      </div>
+      <div class="scene-note reveal">
+        <div><strong>500<small>+</small></strong><span>可接入协议</span></div>
+        <div><strong>768</strong><span>单机最大点位</span></div>
+        <div><strong>128</strong><span>RS485 最大级联设备</span></div>
+        <p>选型建议：按“点位规模 × 协议类型 × 现场接口”三步确定 DDC 与 IO 组合。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="docs">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">RESOURCES</span>
+        <h2>选型资料下载</h2>
+        <p>产品目录与规格书，帮助快速完成选型配置与报价。</p>
+      </div>
+      <div class="docs-grid">
+        <a class="doc-card reveal" href="assets/docs/网关型DDC控制器产品目录.pdf" download><div class="doc-icon"><svg><use href="#i-download"/></svg></div><div><h4>网关型 DDC 控制器产品目录</h4><span>22 页 · 5 款型号、寄存器与接线说明</span></div><svg class="doc-arrow"><use href="#i-arrow"/></svg></a>
+        <a class="doc-card reveal" href="assets/docs/IO模块产品目录.pdf" download><div class="doc-icon"><svg><use href="#i-download"/></svg></div><div><h4>I 系列 IO 模块产品目录</h4><span>31 页 · 9 款模块、寄存器定义与尺寸</span></div><svg class="doc-arrow"><use href="#i-arrow"/></svg></a>
+        <a class="doc-card reveal" href="assets/docs/免调试DDC产品手册2026.pdf" download><div class="doc-icon"><svg><use href="#i-download"/></svg></div><div><h4>免调试 DDC 产品手册 2026</h4><span>7 页 · 空调、变风量、变频与网关型号</span></div><svg class="doc-arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="support">
+    <div class="container support-wrap">
+      <div class="support-copy reveal">
+        <span class="kicker">GET IN TOUCH</span>
+        <h2>把项目需求交给<br /><em>华新智控</em></h2>
+        <p>提供点位表、设备清单或现场照片，我们协助完成 DDC 选型、IO 配置与协议接入方案。</p>
+        <div class="support-list">
+          <div><span>选型支持</span><b>按点位规模与协议类型出具配置清单</b></div>
+          <div><span>样机测试</span><b>支持项目前期借测与通讯联调</b></div>
+          <div><span>项目报价</span><b>提供型号、数量与交期建议</b></div>
+        </div>
+        <a class="btn btn-primary" href="mailto:sales@vrviot.com?subject=楼控产品选型咨询">发送需求 <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="contact-card reveal">
+        <img src="assets/logo-full.png" alt="华新智控 VRVIOT" class="contact-logo" />
+        <h3>华新智控 · VRVIOT</h3>
+        <p>楼宇自控产品与解决方案</p>
+        <ul>
+          <li><span>业务咨询</span><b><a href="tel:13570899824">孔工 13570899824</a></b></li>
+          <li><span>电子邮箱</span><b><a href="mailto:sales@vrviot.com">sales@vrviot.com</a></b></li>
+          <li><span>资料索取</span><b>产品目录 / 规格书 / 选型表</b></li>
+        </ul>
+        <div class="contact-qr">
+          <span class="contact-qr-img"><img src="assets/contact-qrcode.png" alt="华新智控 VRVIOT 微信二维码" loading="lazy" /></span>
+          <div class="contact-qr-text">
+            <b>微信扫码 · 业务咨询</b>
+            <span>扫码直接沟通，获取 DDC 选型、IO 配置与项目报价</span>
+          </div>
+        </div>
+        <div class="contact-tags"><span>网关型 DDC</span><span>IO 模块</span><span>协议转换</span><span>楼控方案</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand"><img src="assets/logo-mark-white.png" alt="" /><div><strong>华新智控</strong><span>VRVIOT · 楼宇自控产品与解决方案</span></div></div>
+      <div class="footer-nav">
+        <a href="#ddc">网关型 DDC</a><a href="#iom">IO 模块</a><a href="#convert">协议转换</a><a href="#special">专用控制器</a><a href="#docs">资料下载</a>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 华新智控 VRVIOT</span><span class="footer-contact">孔工 <a href="tel:13570899824">13570899824</a> · <a href="mailto:sales@vrviot.com">sales@vrviot.com</a></span><span>标准协议 · 开放接入 · 自主可控</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
